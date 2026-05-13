@@ -1,0 +1,41 @@
+[Unit]
+Description=CrussNet controller (tailnet-native remote access)
+Documentation=https://github.com/crussella0129/crussnet
+# Tailscale must be up before CrussNet, since bind-address validation
+# expects a CGNAT interface to exist.
+After=network-online.target tailscaled.service
+Wants=network-online.target
+Requires=tailscaled.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/crussnet-controller
+Environment=CRUSSNET_CONFIG=/etc/crussnet/config.toml
+Restart=on-failure
+RestartSec=3
+
+# Run as a dedicated, unprivileged user. Create at install time:
+#   useradd --system --home-dir /var/lib/crussnet --shell /usr/sbin/nologin crussnet
+User=crussnet
+Group=crussnet
+
+# Hardening — CrussNet does not need write access outside its own state dir.
+StateDirectory=crussnet
+ConfigurationDirectory=crussnet
+ConfigurationDirectoryMode=0750
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

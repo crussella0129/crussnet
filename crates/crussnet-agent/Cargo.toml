@@ -1,0 +1,16 @@
+[package]
+name = "crussnet-agent"
+description = "CrussNet native target-side agent (v1 — scaffold only in MVP)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish = false
+
+[[bin]]
+name = "crussnet-agent"
+path = "src/main.rs"
+
+[dependencies]

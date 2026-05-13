@@ -1,0 +1,16 @@
+[package]
+name = "crussnet-proto"
+description = "Shared types between CrussNet controller and agent (v1 — scaffold only in MVP)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish = false
+
+[lib]
+name = "crussnet_proto"
+path = "src/lib.rs"
+
+[dependencies]

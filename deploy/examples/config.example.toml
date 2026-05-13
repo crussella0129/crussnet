@@ -1,0 +1,35 @@
+# CrussNet controller configuration.
+# Default install path: /etc/crussnet/config.toml
+# Override with the CRUSSNET_CONFIG environment variable.
+
+[server]
+# "auto" picks the first interface address in Tailscale's CGNAT range
+# (100.64.0.0/10). Set explicitly to a 100.x.y.z address to skip discovery.
+# The binary refuses to start if asked to bind to anything outside CGNAT.
+bind_addr = "auto"
+port = 8443
+
+[tls]
+# Phase 0 does not yet wire TLS — fields are accepted for forward compat.
+# Tailscale-issued certs (MagicDNS + LetsEncrypt) are the intended path:
+# https://tailscale.com/kb/1153/enabling-https
+mode = "tailscale"          # tailscale | self-signed | manual
+manual_cert_path = ""
+manual_key_path  = ""
+
+[discovery]
+refresh_interval_secs = 30
+include_tags = []                              # empty = all reachable peers
+exclude_tags = ["tag:crussnet-controller"]     # don't show self
+
+[sessions]
+default_ssh_user  = "charles"
+default_rdp_user  = "charles"
+idle_timeout_mins = 60
+
+[launcher]
+ticket_ttl_secs        = 30
+ticket_signing_key_path = "/etc/crussnet/ticket.key"
+
+[logging]
+level = "info"   # trace | debug | info | warn | error

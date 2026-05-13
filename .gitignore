@@ -1,0 +1,17 @@
+/target/
+**/*.rs.bk
+Cargo.lock.bak
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Local config & secrets — never commit
+/etc/
+*.key
+*.pem
+*.crt
+config.local.toml
